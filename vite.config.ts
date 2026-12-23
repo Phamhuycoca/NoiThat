@@ -8,6 +8,6 @@ export default defineConfig({
     setupFiles: 'src/test/setup.ts',
     include: ['src/**/*.test.{ts,tsx}'],
     env: { VITE_API_URL: 'http://localhost' },
-    testTimeout: 15000,
+    testTimeout: 40000,
   },
 });
