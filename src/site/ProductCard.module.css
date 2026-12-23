@@ -1,0 +1,13 @@
+.card { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.media { aspect-ratio: 4 / 3; width: 100%; border-radius: var(--radius); object-fit: cover; background: #efe7dc; }
+.name { font-weight: 600; text-decoration: none; }
+.name::after { content: ''; position: absolute; inset: 0; }
+.card:hover .name { color: var(--brand); }
+.badge {
+  position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px;
+  background: var(--sale); color: #fff; font-size: 0.8rem; font-weight: 600;
+}
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-variant-numeric: tabular-nums; }
+.price strong { font-size: 1.05em; }
+.price del { color: var(--muted); font-size: 0.88em; }
+.sale strong { color: var(--sale); }

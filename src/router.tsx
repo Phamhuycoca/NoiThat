@@ -1,4 +1,8 @@
 import { Navigate, type RouteObject } from 'react-router';
+import { CategoryPage } from './site/CategoryPage';
+import { NotFound } from './site/NotFound';
+import { ProductPage } from './site/ProductPage';
+import { SiteLayout } from './site/SiteLayout';
 
 export const routes: RouteObject[] = [
   {
@@ -19,6 +23,14 @@ export const routes: RouteObject[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    element: <SiteLayout />,
+    children: [
+      { path: 'san-pham/:slug', element: <ProductPage /> },
+      { path: 'danh-muc/:slug', element: <CategoryPage /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ];
