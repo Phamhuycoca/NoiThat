@@ -5,7 +5,7 @@ import SettingOutlined from '@ant-design/icons/SettingOutlined';
 import ShoppingOutlined from '@ant-design/icons/ShoppingOutlined';
 import UndoOutlined from '@ant-design/icons/UndoOutlined';
 import { App, Button, Flex, Layout, Menu, Typography } from 'antd';
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { USE_MOCK } from '../api/client';
 import { useResetData } from '../api/site';
 
@@ -18,6 +18,7 @@ const items = [
 
 export function AdminLayout() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { modal, message } = App.useApp();
   const reset = useResetData();
 
@@ -29,7 +30,11 @@ export function AdminLayout() {
       okButtonProps: { danger: true },
       onOk: () =>
         reset.mutateAsync().then(
-          () => void message.success('Đã khôi phục dữ liệu mẫu'),
+          () => {
+            // Form đang mở còn giữ dữ liệu cũ, bấm Lưu sẽ ghi đè lên dữ liệu vừa khôi phục.
+            void navigate('/admin/pages');
+            void message.success('Đã khôi phục dữ liệu mẫu');
+          },
           (e: Error) => void message.error(e.message),
         ),
     });
