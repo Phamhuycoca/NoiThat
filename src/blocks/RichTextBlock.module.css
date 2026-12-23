@@ -1,0 +1,4 @@
+.text { max-width: 760px; margin-inline: auto; overflow-wrap: anywhere; }
+.text :is(p, ul, ol, blockquote, h2, h3) { margin: 0 0 1em; }
+.text blockquote { padding-left: 18px; border-left: 3px solid var(--brand); color: var(--muted); }
+.text a { color: var(--brand); }

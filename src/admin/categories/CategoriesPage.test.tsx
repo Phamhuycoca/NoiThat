@@ -2,6 +2,10 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { readDb } from '../../mocks/db';
 import { renderApp } from '../../test/renderApp';
+// Nạp sẵn antd ở đây để thời gian nạp không tính vào thời gian chờ của test.
+import '../AdminLayout';
+import '../AdminRoot';
+import './CategoriesPage';
 
 const row = async (name: string) => within((await screen.findByText(name, { selector: 'td *, td' })).closest('tr')!);
 

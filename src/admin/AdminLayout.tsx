@@ -1,4 +1,9 @@
-import { AppstoreOutlined, ExportOutlined, FileTextOutlined, SettingOutlined, ShoppingOutlined, UndoOutlined } from '@ant-design/icons';
+import AppstoreOutlined from '@ant-design/icons/AppstoreOutlined';
+import ExportOutlined from '@ant-design/icons/ExportOutlined';
+import FileTextOutlined from '@ant-design/icons/FileTextOutlined';
+import SettingOutlined from '@ant-design/icons/SettingOutlined';
+import ShoppingOutlined from '@ant-design/icons/ShoppingOutlined';
+import UndoOutlined from '@ant-design/icons/UndoOutlined';
 import { App, Button, Flex, Layout, Menu, Typography } from 'antd';
 import { Link, Outlet, useLocation } from 'react-router';
 import { USE_MOCK } from '../api/client';

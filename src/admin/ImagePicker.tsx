@@ -1,4 +1,4 @@
-import { PictureOutlined } from '@ant-design/icons';
+import PictureOutlined from '@ant-design/icons/PictureOutlined';
 import { Button, Flex, Image, Input, Modal, Space, Spin } from 'antd';
 import { useState } from 'react';
 import { useMedia } from '../api/site';

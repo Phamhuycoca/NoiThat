@@ -28,6 +28,8 @@ export const routes: RouteObject[] = [
   {
     element: <SiteLayout />,
     children: [
+      { index: true, lazy: async () => ({ Component: (await import('./site/DynamicPage')).HomePage }) },
+      { path: ':slug', lazy: async () => ({ Component: (await import('./site/DynamicPage')).DynamicPage }) },
       { path: 'san-pham/:slug', element: <ProductPage /> },
       { path: 'danh-muc/:slug', element: <CategoryPage /> },
       { path: '*', element: <NotFound /> },

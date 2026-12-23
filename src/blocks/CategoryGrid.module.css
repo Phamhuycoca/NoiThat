@@ -1,0 +1,4 @@
+.card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--surface); text-decoration: none; }
+.image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.name { display: block; padding: 14px 18px; font-weight: 600; }
+.card:hover .name { color: var(--brand); }

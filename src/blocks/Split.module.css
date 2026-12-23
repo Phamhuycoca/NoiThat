@@ -1,0 +1,11 @@
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); }
+.split > * { min-width: 0; }
+.image { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); object-fit: cover; }
+.right .media { order: 2; }
+.body { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.text { white-space: pre-line; }
+.price { font-size: 1.3rem; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .right .media { order: 0; }
+}

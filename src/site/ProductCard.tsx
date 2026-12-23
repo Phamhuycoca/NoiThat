@@ -1,10 +1,9 @@
-import type { CSSProperties, MouseEvent } from 'react';
-import { Link } from 'react-router';
+import type { CSSProperties } from 'react';
 import { formatVnd } from '../lib/money';
 import type { Product } from '../types';
 import css from './ProductCard.module.css';
-import { useRenderMode } from './RenderMode';
 import { SiteImage } from './SiteImage';
+import { SiteLink } from './SiteLink';
 import ui from './ui.module.css';
 
 export function Price({ product }: { product: Product }) {
@@ -25,20 +24,15 @@ export function Price({ product }: { product: Product }) {
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const editing = useRenderMode() === 'edit';
   const discount = product.salePrice !== null && Math.round((1 - product.salePrice / product.price) * 100);
   return (
     <article className={css.card}>
       <SiteImage src={product.images[0]} alt={product.name} className={css.media} />
       {!!discount && <span className={css.badge}>-{discount}%</span>}
       <h3>
-        <Link
-          to={`/san-pham/${product.slug}`}
-          className={css.name}
-          onClick={editing ? (e: MouseEvent) => e.preventDefault() : undefined}
-        >
+        <SiteLink to={`/san-pham/${product.slug}`} className={css.name}>
           {product.name}
-        </Link>
+        </SiteLink>
       </h3>
       <Price product={product} />
     </article>

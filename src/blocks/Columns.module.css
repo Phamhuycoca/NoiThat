@@ -1,0 +1,2 @@
+/* Khối nằm trong cột không cần thêm lề hai bên. */
+.col { --gutter: 0px; min-width: 0; }

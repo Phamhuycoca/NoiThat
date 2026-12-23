@@ -1,4 +1,5 @@
-import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
+import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
+import PlusOutlined from '@ant-design/icons/PlusOutlined';
 import { App, Button, Drawer, Flex, Form, Input, InputNumber, Select, Switch } from 'antd';
 import { useCategories } from '../../api/categories';
 import { type ProductInput, useSaveProduct } from '../../api/products';

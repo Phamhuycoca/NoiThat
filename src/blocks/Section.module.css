@@ -1,0 +1,3 @@
+.section { padding-block: clamp(24px, 4vw, 48px); }
+.title { margin-bottom: clamp(18px, 2.5vw, 28px) !important; }
+.hint { padding: 28px 16px; border: 1px dashed #c9b8a4; border-radius: 12px; color: var(--muted); text-align: center; }

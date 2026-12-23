@@ -69,7 +69,101 @@ const CATALOG: { name: string; rows: Row[] }[] = [
 
 const day = (n: number) => new Date(Date.UTC(2026, 9, 1 + n)).toISOString();
 
-const emptyPage = (): PuckData => ({ root: { props: {} }, content: [] });
+type Block = PuckData['content'][number];
+const block = (type: string, id: string, props: object): Block => ({ type, props: { id: `${type}-${id}`, ...props } });
+const content = (...blocks: Block[]): PuckData => ({ root: { props: {} }, content: blocks });
+const toCategory = (id: string) => ({ type: 'category', id });
+const toPage = (id: string) => ({ type: 'page', id });
+
+const homePage = () =>
+  content(
+    block('Banner', 'home', {
+      image: '/samples/banner-1.svg',
+      title: 'Nội thất gỗ cho ngôi nhà ấm',
+      description: 'Thiết kế gọn, vật liệu bền và màu sắc dễ sống cùng nhiều năm.',
+      buttonLabel: 'Xem sofa',
+      buttonLink: toCategory('cat-sofa'),
+      align: 'left',
+    }),
+    block('CategoryGrid', 'home', { categoryIds: [], columns: 3 }),
+    block('ProductGrid', 'home-new', { title: 'Hàng mới về', source: 'newest', categoryId: '', productIds: [], limit: 8, columns: 4 }),
+    block('FeaturedProduct', 'home', { productId: 'sp-ghe-2', imageSide: 'right' }),
+    block('ImageText', 'home', {
+      image: '/samples/ban-an-3.svg',
+      imageSide: 'left',
+      title: 'Bữa cơm ngon hơn ở một chiếc bàn tốt',
+      text: 'Chọn bàn theo số người ngồi thường ngày, chừa thêm chỗ cho khách. Mỗi mẫu đều ghi rõ kích thước để bạn đo trước ở nhà.',
+      buttonLabel: 'Xem bàn ăn',
+      buttonLink: toCategory('cat-ban-an'),
+    }),
+  );
+
+const aboutPage = () =>
+  content(
+    block('Banner', 'about', {
+      image: '/samples/banner-2.svg',
+      title: 'Về chúng tôi',
+      description: 'Một xưởng mộc nhỏ làm đồ dùng hằng ngày.',
+      buttonLabel: '',
+      align: 'center',
+    }),
+    block('RichText', 'about', {
+      content:
+        '<h2>Làm ít, làm kỹ</h2><p>Chúng tôi chọn <strong>gỗ có nguồn gốc rõ ràng</strong>, làm từng mẫu với số lượng vừa phải và kiểm tra trước khi giao.</p><ul><li><p>Đo đạc và tư vấn theo phòng thật</p></li><li><p>Lắp đặt tận nhà</p></li></ul>',
+    }),
+    block('Columns', 'about', {
+      count: 2,
+      col1: [
+        block('ImageText', 'about-1', { image: '/samples/tu-2.svg', imageSide: 'left', title: 'Vật liệu', text: 'Gỗ sồi, tần bì và óc chó.', buttonLabel: '' }),
+      ],
+      col2: [
+        block('ImageText', 'about-2', { image: '/samples/ghe-3.svg', imageSide: 'left', title: 'Tay nghề', text: 'Mộng gỗ được ghép và mài bằng tay.', buttonLabel: '' }),
+      ],
+      col3: [],
+      col4: [],
+    }),
+    block('Spacer', 'about', { size: 'medium' }),
+    block('Gallery', 'about', {
+      images: [
+        { image: '/samples/trang-tri-1.svg', alt: 'Đèn đọc sách', link: toCategory('cat-trang-tri') },
+        { image: '/samples/giuong-2.svg', alt: 'Phòng ngủ', link: toCategory('cat-giuong') },
+        { image: '/samples/sofa-3.svg', alt: 'Phòng khách', link: toCategory('cat-sofa') },
+      ],
+      columns: 3,
+    }),
+  );
+
+const salePage = () =>
+  content(
+    block('Banner', 'sale', {
+      image: '/samples/banner-1.svg',
+      title: 'Khuyến mãi trong tháng',
+      description: 'Giá trên trang đã là giá sau khi giảm.',
+      buttonLabel: '',
+      align: 'left',
+    }),
+    block('ProductGrid', 'sale', { title: 'Đang giảm giá', source: 'sale', categoryId: '', productIds: [], limit: 24, columns: 4 }),
+    block('Button', 'sale', { label: 'Về trang chủ', link: toPage('page-home'), variant: 'outline' }),
+  );
+
+const newPage = () =>
+  content(
+    block('Banner', 'new', {
+      image: '/samples/banner-2.svg',
+      title: 'Bộ sưu tập mới',
+      description: 'Trang này còn là bản nháp, khách chưa xem được.',
+      buttonLabel: '',
+      align: 'center',
+    }),
+    block('ProductGrid', 'new', {
+      title: 'Chọn riêng cho bộ sưu tập',
+      source: 'manual',
+      categoryId: '',
+      productIds: ['sp-sofa-2', 'sp-ban-an-3', 'sp-ghe-3', 'sp-trang-tri-4'],
+      limit: 8,
+      columns: 2,
+    }),
+  );
 
 function page(id: string, title: string, slug: string, content: PuckData, published: boolean, isHome = false): Page {
   return {
@@ -115,10 +209,10 @@ export function createSeed(): Db {
   );
 
   const pages: Page[] = [
-    page('page-home', 'Trang chủ', 'trang-chu', emptyPage(), true, true),
-    page('page-about', 'Giới thiệu', 'gioi-thieu', emptyPage(), true),
-    page('page-sale', 'Khuyến mãi', 'khuyen-mai', emptyPage(), true),
-    page('page-new', 'Bộ sưu tập mới', 'bo-suu-tap-moi', emptyPage(), false),
+    page('page-home', 'Trang chủ', 'trang-chu', homePage(), true, true),
+    page('page-about', 'Giới thiệu', 'gioi-thieu', aboutPage(), true),
+    page('page-sale', 'Khuyến mãi', 'khuyen-mai', salePage(), true),
+    page('page-new', 'Bộ sưu tập mới', 'bo-suu-tap-moi', newPage(), false),
   ];
 
   const media: MediaItem[] = [
