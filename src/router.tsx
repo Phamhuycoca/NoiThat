@@ -11,8 +11,20 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <Navigate to="/admin/pages" replace /> },
       {
+        path: 'pages/:id/edit',
+        lazy: async () => ({ Component: (await import('./admin/builder/BuilderPage')).BuilderPage }),
+      },
+      {
+        path: 'preview/:id',
+        lazy: async () => ({ Component: (await import('./admin/PreviewPage')).PreviewPage }),
+      },
+      {
         lazy: async () => ({ Component: (await import('./admin/AdminLayout')).AdminLayout }),
         children: [
+          {
+            path: 'pages',
+            lazy: async () => ({ Component: (await import('./admin/pages/PagesPage')).PagesPage }),
+          },
           {
             path: 'products',
             lazy: async () => ({ Component: (await import('./admin/products/ProductsPage')).ProductsPage }),

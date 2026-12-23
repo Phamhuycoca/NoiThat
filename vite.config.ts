@@ -3,10 +3,8 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Các trang nạp riêng dùng những thư viện này; gom sẵn để lần mở đầu tiên không bị tải lại giữa chừng.
-  optimizeDeps: {
-    include: ['antd', 'antd/locale/vi_VN', '@ant-design/icons/*', '@puckeditor/core', '@tanstack/react-query', 'msw', 'msw/browser', 'msw/http'],
-  },
+  // Quét cả các trang nạp riêng ngay từ đầu, để lần mở đầu tiên không phải gom lại thư viện giữa chừng.
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test/**'] },
   test: {
     environment: 'jsdom',
     setupFiles: 'src/test/setup.ts',
